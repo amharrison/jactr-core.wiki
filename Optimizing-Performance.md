@@ -9,7 +9,7 @@ With the exception of the simplest models, the greatest time sink is time sync. 
 * <1ms, simplest models or those with independent clocks.
 * 1-2ms, multimodes or in-JVM simulation
 * 2-10ms, local networked simulations
-* >10ms, internet based
+* &gt;10ms, internet based
 
 # Time in events
 Most of the logic and side-effects of production firing is handled on the timed event queue. Values greater than 1ms for event processing are rare unless there is a **very** large declarative memory. In these instances, enabling the parallel search delegates can significantly improve runtimes. Set the **ExactSearchDelegate** and **PartialSearchDelegate** parameters of the declarative module to **org.jactr.core.modules.declarative.storage.ParallelExactSearchDelegate** and **org.jactr.core.modules.declarative.storage.ParallelPartialSearchDelegate**, respectively. Exact performance numbers can be found by using the **org.jactr.tools.profile.ProfiledSearchDelegate** to wrap the respective implementation.
